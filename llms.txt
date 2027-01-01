@@ -1,0 +1,21 @@
+---
+layout: null
+sitemap: false
+---
+# {{ site.title }}
+
+> Free Evil Sudoku in the browser: graded 9x9 puzzles, 17-clue grids, Killer Sudoku, a daily puzzle, a solver that explains each step, and printable PDFs.
+
+## Play
+- [Evil Sudoku]({{ '/' | absolute_url }})
+- [Daily Evil Sudoku]({{ '/daily-evil-sudoku/' | absolute_url }})
+- [17-Clue Sudoku, with a grading of all 49,158 known puzzles]({{ '/17-clue-sudoku/' | absolute_url }})
+- [Killer Sudoku Evil]({{ '/killer-sudoku-evil/' | absolute_url }})
+- [Sudoku Easy to Evil]({{ '/sudoku-easy-to-evil/' | absolute_url }})
+- [Sudoku Solver]({{ '/sudoku-solver/' | absolute_url }})
+
+## Learn
+- [How to Solve Evil Sudoku]({{ '/how-to-solve-evil-sudoku/' | absolute_url }})
+- [Printable Evil Sudoku]({{ '/printable-evil-sudoku/' | absolute_url }})
+{% for p in site.posts %}- [{{ p.title }}]({{ p.url | absolute_url }}): {{ p.description }}
+{% endfor %}

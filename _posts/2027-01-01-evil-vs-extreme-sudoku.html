@@ -1,0 +1,16 @@
+---
+layout: "post"
+title: "Evil, Expert, Extreme: What Sudoku Levels Mean"
+short: "Evil, Expert or Extreme?"
+seo_title: "Evil vs Extreme vs Expert Sudoku: What the Levels Mean"
+description: "The same name can mean very different puzzles. Learn what really makes a Sudoku hard and how to compare levels between sites."
+date: "2027-01-01 10:00:00 +0500"
+image: "/assets/img/guide/sudoku-levels.webp"
+image_alt: "Six blocks with the numbers 1 to 6, each one taller than the last"
+---
+<p class="lead">Nobody owns the word Evil. Each site chooses its own names, and each one draws the lines in its own way.</p>
+<h2>Why the names don't match</h2><p>One site stops at Hard. Another has six levels and puts Master below Extreme. A level called Expert may need an XY-Wing on one site and nothing but pairs on another. So the name tells you the order inside one site, and not much more.</p>
+<h2>What makes a puzzle hard</h2><p>Three things count:</p><ul><li><strong>The hardest step.</strong> A grid with one forcing chain is harder than a grid with ten pairs.</li><li><strong>How often you need it.</strong> One X-Wing is a small bump. Five in a row is a climb.</li><li><strong>How many steps are open.</strong> If only one cell can move, you have to find exactly that cell.</li></ul>
+<h2>What doesn't make it hard</h2><p>The number of clues says little. We graded all 49,158 known <a href="{{ '/17-clue-sudoku/' | relative_url }}">17-clue puzzles</a>, and 45% needed only singles. Our own Evil boards have up to 25 clues, and most people find them far harder.</p>
+<h2>Our six levels</h2><div class="table"><table><thead><tr><th scope="col">Level</th><th scope="col">Hardest step</th></tr></thead><tbody><tr><th scope="row">Easy</th><td>Singles</td></tr><tr><th scope="row">Medium</th><td>Pairs, pointing pairs</td></tr><tr><th scope="row">Hard</th><td>Triples, X-Wing</td></tr><tr><th scope="row">Expert</th><td>XY-Wing, Swordfish, X-Chain</td></tr><tr><th scope="row">Evil</th><td>XY-Chain, forcing chain</td></tr><tr><th scope="row">Extreme</th><td>Contradiction chain</td></tr></tbody></table></div>
+<h2>How to compare two sites</h2><p>Copy a puzzle from the other site into our <a href="{{ '/sudoku-solver/' | relative_url }}">solver</a> and press "Show the answer". It tells you the level on our scale and the hardest step. Do this with three puzzles, and you know what their Evil really means.</p>

@@ -1,0 +1,16 @@
+---
+layout: "post"
+title: "Unique Rectangle: Use the One-Answer Rule"
+short: "Unique rectangle"
+seo_title: "Unique Rectangle Sudoku: Why Two Answers Are Impossible"
+description: "A proper Sudoku has one answer, and you can use that fact to erase notes. Learn the unique rectangle and when it is not allowed."
+date: "2027-01-01 13:00:00 +0500"
+image: "/assets/img/guide/unique-rectangle.webp"
+image_alt: "Three yellow tiles and one red tile that form a rectangle on a Sudoku board"
+---
+<p class="lead">Most techniques use rows, columns and boxes. This one uses a promise: the puzzle has exactly one answer.</p>
+<h2>The deadly pattern</h2><p>Picture four cells in two rows, two columns and two boxes. All four hold only 8 and 9. You could fill them in one way, or swap every 8 and 9. Both would fit, so the puzzle would have two answers. That can't happen in a proper Sudoku.</p>
+<h2>How to use it</h2><p>If three corners hold just the pair, the fourth corner must be something else. Erase both digits of the pair from it.</p><figure class="demo"><img src="{{ '/assets/img/guide/unique-rectangle-sudoku.svg' | relative_url }}" alt="Unique rectangle marked on a real Sudoku board" width="454" height="454" loading="lazy"><figcaption><b>From a real puzzle</b>r5c7, r5c9 and r7c9 all hold just 8 and 9. If r7c7 held the same pair, the two digits could be swapped and the puzzle would have two answers. Remove 8 from r7c7 and 9 from r7c7.</figcaption></figure>
+<h2>Check the boxes first</h2><p>The rectangle must lie in exactly two boxes. If it covers four boxes, the swap would break those boxes, so there is no second answer and no rule to use. This is the mistake almost everyone makes once.</p>
+<h2>Is it cheating?</h2><p>Some solvers don't like it, because it relies on the puzzle maker. Others use it all the time. On this site every grid is checked for a single answer, so you can trust it here. It is not safe for a puzzle that you or a friend made by hand.</p>
+<h2>Not for Killer Sudoku</h2><p>In <a href="{{ '/killer-sudoku-evil/' | relative_url }}">Killer Sudoku</a> the cage sums can tell the two fillings apart. A swap may change a sum, so our Killer hints never use this rule.</p>

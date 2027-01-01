@@ -1,0 +1,22 @@
+# ---------- Website settings ----------
+title: "Evil Sudoku"
+description: "Free Evil Sudoku puzzles with notes, hints that explain the logic, a daily grid and a solver."
+
+# Write your email between the quotes. The Contact page then appears in the footer.
+contact_email: ""
+
+# ---------- Leave everything below as it is ----------
+# GitHub fills in the website address by itself.
+lang: en
+timezone: Asia/Karachi
+future: true
+permalink: /blog/:title/
+markdown: kramdown
+plugins:
+  - jekyll-sitemap
+  - jekyll-feed
+defaults:
+  - scope: { path: "", type: "posts" }
+    values: { layout: "post" }
+exclude:
+  - README.md

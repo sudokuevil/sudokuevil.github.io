@@ -1,0 +1,26 @@
+---
+permalink: "/17-clue-sudoku/"
+layout: "default"
+title: "17-Clue Sudoku"
+seo_title: "Sudoku Evil 17: Play the Hardest 17-Clue Puzzles"
+description: "Seventeen clues is the lowest number possible. Play hard 17-clue grids, step through the answers, and see how hard all 49,158 really are."
+game: true
+---
+{% include game.html title="17-Clue Sudoku" level=7 %}
+<div class="wrap cols"><div class="text">
+<p class="lead">This is as empty as a fair Sudoku can be: 17 clues and 64 empty cells. Most 17-clue puzzles are easier than they look, so we picked only the hard ones for this board.</p>
+<h2>How hard are 17-clue puzzles really?</h2>
+<figure class="pic"><img src="{{ '/assets/img/guide/17-clue-sudoku-s.webp' | relative_url }}" alt="Dark Sudoku board with only 17 yellow number tiles" width="600" height="315" loading="lazy"><figcaption>Seventeen tiles, and only one way to fill the rest.</figcaption></figure>
+<p>Gordon Royle, a mathematician at the University of Western Australia, collected 49,151 different 17-clue puzzles. Seven more were found later, which makes 49,158. We ran all of them through our solving engine in January 2027. This is the hardest step each one needs:</p>
+<dl class="bars"><div><dt>Singles only</dt><dd><i style="width:100.0%"></i></dd><dd>44.6%</dd></div><div><dt>Pairs and locked digits</dt><dd><i style="width:89.7%"></i></dd><dd>40.0%</dd></div><div><dt>Triples or X-Wing</dt><dd><i style="width:0.6%"></i></dd><dd>0.2%</dd></div><div><dt>Wings, fish, X-Chains</dt><dd><i style="width:23.5%"></i></dd><dd>10.5%</dd></div><div><dt>XY and forcing chains</dt><dd><i style="width:6.1%"></i></dd><dd>2.7%</dd></div><div><dt>Contradiction chains</dt><dd><i style="width:4.5%"></i></dd><dd>2.0%</dd></div></dl>
+<p>So 21,905 of them fall to the most basic technique in Sudoku. Only 2,307, or fewer than 5%, need the kind of chains that we call Evil or Extreme. Our engine solved every one of them without guessing.</p>
+<h2>Why 17 is the limit</h2>
+<p>A puzzle with 16 clues never has a single answer. Gary McGuire, Bastian Tugemann and Gilles Civario showed this with an exhaustive computer search. They started in January 2011 and published the result on 1 January 2012. They had to check 5,472,730,538 essentially different finished grids.</p>
+<p>A simple rule explains part of it. Your clues must include at least eight of the nine digits. If two digits are both missing, you can swap them everywhere and get a second answer. The same is true for two empty rows or columns in the same band.</p>
+<h2>Sudoku Evil 17 answers</h2>
+<p>Do you have a 17-clue puzzle from a book or another site? Type it into our <a href="{{ '/sudoku-solver/' | relative_url }}">Sudoku solver</a>. It shows the answer, and it can also explain each step. The finished digits alone won't teach you much. The next logical step will.</p>
+<h2>How to start with so few clues</h2>
+<ol><li>Begin with the digit that appears most often. With 17 clues, one digit often shows up three or four times.</li><li>Look for the digit that is missing. In many of these grids one digit has no clue at all, so leave it for last.</li><li>Check the fullest boxes before the empty ones.</li><li>Use full notes. Scanning by eye is not enough with 64 empty cells.</li></ol>
+<h2>Questions about 17-clue Sudoku</h2><div class="faq"><details open><summary>How many 17-clue Sudoku puzzles are there?</summary><p>49,158 essentially different ones are known. Turning a grid, swapping rows or changing digits gives many more that look new but have the same logic.</p></details><details><summary>Do fewer clues make a Sudoku harder?</summary><p>Not by themselves. In our test, 45% of all known 17-clue puzzles needed only singles.</p></details><details><summary>Can a 17-clue puzzle be solved by logic?</summary><p>Yes. Our engine solved all 49,158 known ones step by step, without guessing.</p></details></div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many 17-clue Sudoku puzzles are there?", "acceptedAnswer": {"@type": "Answer", "text": "49,158 essentially different ones are known. Turning a grid, swapping rows or changing digits gives many more that look new but have the same logic."}}, {"@type": "Question", "name": "Do fewer clues make a Sudoku harder?", "acceptedAnswer": {"@type": "Answer", "text": "Not by themselves. In our test, 45% of all known 17-clue puzzles needed only singles."}}, {"@type": "Question", "name": "Can a 17-clue puzzle be solved by logic?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Our engine solved all 49,158 known ones step by step, without guessing."}}]}</script>
+</div>{% include side.html %}</div>

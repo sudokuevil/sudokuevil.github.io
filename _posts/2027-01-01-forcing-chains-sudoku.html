@@ -1,0 +1,15 @@
+---
+layout: "post"
+title: "Forcing Chains: Is It Logic or Guessing?"
+short: "Forcing chains"
+seo_title: "Forcing Chains in Sudoku: Logic, Not Guessing"
+description: "Follow two options and compare where they end. Learn how forcing chains prove a digit, and how they differ from trial and error."
+date: "2027-01-01 12:00:00 +0500"
+image: "/assets/img/guide/evil-sudoku-board.webp"
+image_alt: "Sudoku board made of white and yellow number tiles"
+---
+<p class="lead">Sooner or later an Evil grid leaves you with no pattern at all. Then you follow a chain. Many people think that is guessing. It isn't, if you do it right.</p>
+<h2>The difference</h2><p>A guess picks one option and hopes. A forcing chain follows <em>every</em> option of a cell and looks for what they have in common. If a cell can only be 7 or 8, and both lead to the same result somewhere else, the result is proved. You don't have to know which option is right.</p><figure class="demo"><img src="{{ '/assets/img/guide/forcing-chain-sudoku.svg' | relative_url }}" alt="Forcing chain marked on a real Sudoku board" width="454" height="454" loading="lazy"><figcaption><b>From a real puzzle</b>Look at r7c1. If it is 7, the singles that follow make r4c6 a 7. If it is 8, they also make r4c6 a 7. Both roads end in the same place, so r4c6 is 7.</figcaption></figure>
+<h2>How to follow a chain</h2><ol><li>Choose a cell with exactly two notes. It should see other cells with two notes.</li><li>Suppose the first digit is right. Write down the singles that follow.</li><li>Go back and suppose the second digit. Write down what follows.</li><li>Compare. Is the same cell filled with the same digit? Is the same note gone in both? Then you have your step.</li></ol>
+<h2>Contradiction chains</h2><p>Sometimes one option breaks the grid: a box has no place for a digit, or a cell has no notes left. Then that option is false. On this site, puzzles that need this step are called Extreme.</p><figure class="demo"><img src="{{ '/assets/img/guide/contradiction-chain-sudoku.svg' | relative_url }}" alt="Contradiction chain marked on a real Sudoku board" width="454" height="454" loading="lazy"><figcaption><b>Contradiction chain</b>Suppose r7c7 were 9. Follow the singles for 3 steps and row 8 would have no place left for a 9. That cannot happen. Remove 9 from r7c7.</figcaption></figure>
+<h2>Keep it short</h2><p>Stop after six or seven steps. If nothing has come of it, start from another cell. Short chains are easier to check, and one wrong link ruins the proof. On paper, mark the first option with small dots and the second with small lines.</p>

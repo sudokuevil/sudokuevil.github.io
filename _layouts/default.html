@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {%- if page.seo_title -%}{%- assign meta_title = page.seo_title -%}
+  {%- elsif page.title -%}{%- assign meta_title = page.title | append: " | " | append: site.title -%}
+  {%- else -%}{%- assign meta_title = site.title -%}{%- endif -%}
+  {%- if page.description -%}{%- assign meta_desc = page.description -%}
+  {%- elsif page.excerpt -%}{%- assign meta_desc = page.excerpt | strip_html | strip_newlines | truncate: 155 -%}
+  {%- else -%}{%- assign meta_desc = site.description -%}{%- endif -%}
+  {%- if page.image and page.image != "" -%}{%- assign meta_img = page.image | absolute_url -%}
+  {%- else -%}{%- assign meta_img = "/assets/img/share.jpg" | absolute_url -%}{%- endif -%}
+  {%- assign meta_url = page.url | replace: "index.html", "" | absolute_url | replace: "http://", "https://" %}
+  <title>{{ meta_title | escape }}</title>
+  <meta name="description" content="{{ meta_desc | escape }}">
+  {% if page.noindex or page.needs_email and site.contact_email == '' %}<meta name="robots" content="noindex">{% else %}<link rel="canonical" href="{{ meta_url }}">{% endif %}
+  <meta name="theme-color" content="#40124e">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+  <meta property="og:url" content="{{ meta_url }}">
+  <meta property="og:title" content="{{ meta_title | escape }}">
+  <meta property="og:description" content="{{ meta_desc | escape }}">
+  <meta property="og:image" content="{{ meta_img }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title }} Blog" href="{{ '/feed.xml' | relative_url }}">
+  <link rel="preload" href="{{ '/assets/fonts/schibsted.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+    {% if page.game %}<link rel="stylesheet" href="{{ '/assets/css/game.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% endif %}
+  {% if page.game %}
+  <script type="application/ld+json">
+  [{% if page.url == "/" or page.url == "/index.html" %}{
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": {{ site.title | jsonify }},
+    "url": {{ "/" | absolute_url | jsonify }}
+  },{% endif %}{
+    "@context": "https://schema.org",
+    "@type": ["VideoGame", "WebApplication"],
+    "name": {{ page.title | jsonify }},
+    "url": {{ meta_url | jsonify }},
+    "image": {{ meta_img | jsonify }},
+    "description": {{ meta_desc | jsonify }},
+    "genre": ["Puzzle", "Sudoku"],
+    "playMode": "SinglePlayer",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any (Web Browser)",
+    "browserRequirements": "Requires JavaScript",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }]
+  </script>
+  {% elsif page.layout == "post" %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": {{ page.title | jsonify }},
+    "description": {{ meta_desc | jsonify }},
+    "image": {{ meta_img | jsonify }},
+    "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+    "dateModified": {{ page.updated | default: page.date | date_to_xmlschema | jsonify }},
+    "mainEntityOfPage": {{ meta_url | jsonify }},
+    "author": { "@type": {% if page.author %}"Person"{% else %}"Organization"{% endif %}, "name": {{ page.author | default: site.title | jsonify }} },
+    "publisher": { "@type": "Organization", "name": {{ site.title | jsonify }} }
+  }
+  </script>
+  {% endif %}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  {% capture items %}<li><a href="{{ '/' | relative_url }}"{% if page.url == "/" or page.url == "/index.html" %} aria-current="page"{% endif %}>Play</a></li>
+<li><a href="{{ '/daily-evil-sudoku/' | relative_url }}"{% if page.url == "/daily-evil-sudoku/" %} aria-current="page"{% endif %}>Daily</a></li>
+<li><a href="{{ '/killer-sudoku-evil/' | relative_url }}"{% if page.url == "/killer-sudoku-evil/" %} aria-current="page"{% endif %}>Killer</a></li>
+<li><a href="{{ '/17-clue-sudoku/' | relative_url }}"{% if page.url == "/17-clue-sudoku/" %} aria-current="page"{% endif %}>17 Clue</a></li>
+<li><a href="{{ '/sudoku-solver/' | relative_url }}"{% if page.url == "/sudoku-solver/" %} aria-current="page"{% endif %}>Solver</a></li>
+<li><a href="{{ '/printable-evil-sudoku/' | relative_url }}"{% if page.url == "/printable-evil-sudoku/" %} aria-current="page"{% endif %}>Print</a></li>
+<li><a href="{{ '/blog/' | relative_url }}"{% if page.url == "/blog/" or page.layout == "post" %} aria-current="page"{% endif %}>Guides</a></li>{% endcapture %}
+  <header class="bar"><div class="wrap">
+    <a class="logo" href="{{ '/' | relative_url }}"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path d="M7 17C3 12 3 6 5 2c3 4 7 6 12 7M41 17c4-5 4-11 2-15-3 4-7 6-12 7" fill="#ffc530"/><rect x="5" y="8" width="38" height="38" rx="7" fill="#5a1f6b"/><path d="M17.700 12v30M30.300 12v30M9 20.700h30M9 33.300h30" stroke="#fff" stroke-width="2" stroke-opacity=".55"/><path d="m11 13.500 4 2.500M37 13.500l-4 2.500" stroke="#ffc530" stroke-width="3" stroke-linecap="round"/><text x="24" y="31.500" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="13" fill="#ffc530">9</text></svg>{{ site.title }}</a>
+    <nav aria-label="Main"><ul>{{ items }}</ul></nav>
+    <details><summary>Menu</summary><ul>{{ items }}</ul></details>
+  </div></header>
+  <main id="main">{{ content }}</main>
+  <footer class="foot"><div class="wrap">
+    <div><h2>Play</h2><ul><li><a href="{{ '/' | relative_url }}">Evil Sudoku</a></li><li><a href="{{ '/daily-evil-sudoku/' | relative_url }}">Daily puzzle</a></li><li><a href="{{ '/killer-sudoku-evil/' | relative_url }}">Killer Sudoku</a></li><li><a href="{{ '/17-clue-sudoku/' | relative_url }}">17-clue Sudoku</a></li><li><a href="{{ '/sudoku-easy-to-evil/' | relative_url }}">Easy to Evil</a></li></ul></div>
+    <div><h2>Tools</h2><ul><li><a href="{{ '/sudoku-solver/' | relative_url }}">Sudoku solver</a></li><li><a href="{{ '/printable-evil-sudoku/' | relative_url }}">Printable puzzles</a></li></ul></div>
+    <div><h2>Learn</h2><ul><li><a href="{{ '/how-to-solve-evil-sudoku/' | relative_url }}">How to solve Evil</a></li><li><a href="{{ '/blog/' | relative_url }}">All guides</a></li></ul></div>
+    <div><h2>About</h2><ul><li><a href="{{ '/about/' | relative_url }}">About us</a></li>{% if site.contact_email != '' %}<li><a href="{{ '/contact/' | relative_url }}">Contact</a></li>{% endif %}<li><a href="{{ '/accessibility/' | relative_url }}">Accessibility</a></li><li><a href="{{ '/privacy-policy/' | relative_url }}">Privacy</a></li><li><a href="{{ '/cookie-policy/' | relative_url }}">Cookies</a></li><li><a href="{{ '/terms/' | relative_url }}">Terms</a></li><li><a href="{{ '/disclaimer/' | relative_url }}">Disclaimer</a></li></ul></div>
+    <p>&copy; {{ site.time | date: '%Y' }} {{ site.title }}. Free to play, no account needed.</p>
+  </div></footer>
+  {% if page.layout == "post" %}<script src="{{ '/assets/js/share.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
+  {% if page.game %}<script src="{{ '/assets/js/engine.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  <script src="{{ '/assets/js/puzzles.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  <script src="{{ '/assets/js/game.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  {% endif %}
+</body>
+</html>

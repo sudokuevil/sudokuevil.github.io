@@ -1,0 +1,6 @@
+---
+layout: default
+---
+<div class="head"><div class="wrap"><h1>{{ page.title }}</h1><p>{{ page.date | date: "%B %-d, %Y" }}, {{ content | number_of_words | divided_by: 200 | plus: 1 }} minute read</p></div></div>
+<div class="wrap cols"><article class="text"><img class="cover" src="{{ page.image | relative_url }}" alt="{{ page.image_alt }}" width="1200" height="630">{{ content }}
+<div class="ends"><a class="btn" href="{{ '/' | relative_url }}">Play Evil Sudoku</a><button type="button" class="btn alt" id="share">Share this guide</button></div></article>{% include side.html %}</div>

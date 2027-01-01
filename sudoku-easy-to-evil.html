@@ -1,0 +1,35 @@
+---
+permalink: "/sudoku-easy-to-evil/"
+layout: "default"
+title: "Sudoku Easy to Evil"
+seo_title: "Sudoku Easy to Evil: Six Levels and What Each One Needs"
+description: "Move up from Easy to Evil one technique at a time. See what each level asks for, start a board, and know when you are ready for the next."
+game: true
+---
+{% include game.html title="Sudoku Easy to Evil" level=1 %}
+<div class="wrap cols"><div class="text">
+<p class="lead">Each level on this site adds new techniques. If you can finish three boards at one level without a hint, you are ready for the next one.</p>
+<h2>Level 1: Easy</h2>
+<p>You only need singles. Ask where a 4 can go in this box. If there is one free cell, write it in.</p>
+<figure class="demo"><img src="{{ '/assets/img/guide/hidden-single-sudoku.svg' | relative_url }}" alt="Hidden single marked on a real Sudoku board" width="454" height="454" loading="lazy"><figcaption><b>Hidden single</b>In box 1, r1c3 is the only cell that can hold a 4.</figcaption></figure>
+<div class="lvbtn"><button type="button" data-play="1">Play Easy</button></div>
+<h2>Level 2: Medium</h2>
+<p>Singles run out, and you have to erase candidates. Two patterns do most of the work: a pointing pair and a naked pair.</p>
+<figure class="demo"><img src="{{ '/assets/img/guide/pointing-pair-sudoku.svg' | relative_url }}" alt="Pointing pair marked on a real Sudoku board" width="454" height="454" loading="lazy"><figcaption><b>Pointing pair</b>In box 5, every 5 sits in row 5. One of them must be right, so row 5 can have no 5 outside that box. Remove 5 from r5c7 and r5c8.</figcaption></figure>
+<figure class="demo"><img src="{{ '/assets/img/guide/naked-pair-sudoku.svg' | relative_url }}" alt="Naked pair marked on a real Sudoku board" width="454" height="454" loading="lazy"><figcaption><b>Naked pair</b>r4c7 and r5c9 in box 6 hold only 4 and 5. Those two cells use up both digits. Remove 5 from r4c8, r5c8 and r6c8.</figcaption></figure>
+<div class="lvbtn"><button type="button" data-play="2">Play Medium</button></div>
+<h2>Level 3: Hard</h2>
+<p>Now you look at three cells together, or at one digit across the whole board. This is where you meet the <a href="{{ '/blog/x-wing-sudoku/' | relative_url }}">X-Wing</a>. Full notes are no longer optional.</p>
+<div class="lvbtn"><button type="button" data-play="3">Play Hard</button></div>
+<h2>Level 4: Expert</h2>
+<p>You need wings and fish. Learn the <a href="{{ '/blog/xy-wing-sudoku/' | relative_url }}">XY-Wing</a> first. It comes up often, and you can find it by looking only at cells with two notes.</p>
+<div class="lvbtn"><button type="button" data-play="4">Play Expert</button></div>
+<h2>Level 5: Evil</h2>
+<p>No fixed pattern is enough anymore. You follow chains from cell to cell. An XY-Chain is a good first one, because it is an XY-Wing with more links.</p>
+<figure class="demo"><img src="{{ '/assets/img/guide/xy-chain-sudoku.svg' | relative_url }}" alt="XY-Chain marked on a real Sudoku board" width="454" height="454" loading="lazy"><figcaption><b>XY-Chain</b>Walk through the two-candidate cells r2c2, r4c2, r8c2, r9c3. If r2c2 is not 7, each cell forces the next one and r9c3 becomes 7. So one end is always 7. Remove 7 from r7c2 and r9c2.</figcaption></figure>
+<div class="lvbtn"><button type="button" data-play="5">Play Evil</button></div>
+<h2>Level 6: Extreme</h2>
+<p>You suppose that a candidate is true and follow it until the grid breaks. Then you know it is false. These boards take patience, and there is no shame in using a hint.</p>
+<figure class="demo"><img src="{{ '/assets/img/guide/contradiction-chain-sudoku.svg' | relative_url }}" alt="Contradiction chain marked on a real Sudoku board" width="454" height="454" loading="lazy"><figcaption><b>Contradiction chain</b>Suppose r7c7 were 9. Follow the singles for 3 steps and row 8 would have no place left for a 9. That cannot happen. Remove 9 from r7c7.</figcaption></figure>
+<div class="lvbtn"><button type="button" data-play="6">Play Extreme</button></div>
+</div>{% include side.html %}</div>

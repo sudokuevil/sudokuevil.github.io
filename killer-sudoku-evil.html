@@ -1,0 +1,27 @@
+---
+permalink: "/killer-sudoku-evil/"
+layout: "default"
+title: "Killer Sudoku Evil"
+seo_title: "Killer Sudoku Evil: Free Online Grids With No Clues"
+description: "Start with an empty grid and only cage sums. Play Killer Sudoku at Easy, Hard or Evil, with sum combinations shown as you go."
+game: true
+---
+{% include game.html title="Killer Sudoku Evil" mode="killer" level=3 %}
+<div class="wrap cols"><div class="text">
+<p class="lead">Killer Sudoku gives you no digits at all. You get dotted cages and the sum of each one. Everything else has to come from arithmetic and logic.</p>
+<h2>Killer Sudoku rules</h2>
+<figure class="pic"><img src="{{ '/assets/img/guide/killer-sudoku-cages-s.webp' | relative_url }}" alt="Number tiles in colored groups, each group with a small sum" width="600" height="315" loading="lazy"><figcaption>Each color is one cage. Its digits add up to the small number.</figcaption></figure>
+<ul><li>Every row, column and 3×3 box holds 1 to 9, as in normal Sudoku.</li><li>The digits in a cage add up to the small number in its corner.</li><li>A digit can't repeat inside a cage.</li></ul>
+<p>Click a cell and look under the board. We list the combinations that fit its cage.</p>
+<h2>Cages to look for first</h2>
+<p>Very small and very large sums have only one combination. Learn these and you always have a place to start.</p>
+<div class="table"><table><thead><tr><th scope="col">Cage</th><th scope="col">Lowest sums</th><th scope="col">Highest sums</th></tr></thead><tbody><tr><th scope="row">2 cells</th><td>3 = 1+2, 4 = 1+3</td><td>17 = 8+9, 16 = 7+9</td></tr><tr><th scope="row">3 cells</th><td>6 = 1+2+3, 7 = 1+2+4</td><td>24 = 7+8+9, 23 = 6+8+9</td></tr><tr><th scope="row">4 cells</th><td>10 = 1+2+3+4, 11 = 1+2+3+5</td><td>30 = 6+7+8+9, 29 = 5+7+8+9</td></tr><tr><th scope="row">5 cells</th><td>15 = 1+2+3+4+5, 16 = 1+2+3+4+6</td><td>35 = 5+6+7+8+9, 34 = 4+6+7+8+9</td></tr></tbody></table></div>
+<h2>The rule of 45</h2>
+<p>The digits 1 to 9 add up to 45. So every row, column and box adds up to 45 too. Suppose four cages cover a box completely, except that one cage sticks out by a single cell. Add the four sums and take away 45. What is left is the digit in the cell that sticks out.</p>
+<p>It also works with two or three rows together. Two rows make 90, and three rows make 135. On Evil boards this is often the way in.</p>
+<h2>Easy, Hard and Evil cages</h2>
+<p>Easy grids have a few single cells that you can fill at once. Evil grids have none. They also need more steps with cage sums, and some of them need pairs, triples or chains. Every grid here has one answer that logic can reach.</p>
+<p>If you get tired of adding up, go back to <a href="{{ '/' | relative_url }}">classic Evil Sudoku</a>.</p>
+<h2>Questions about Killer Sudoku</h2><div class="faq"><details open><summary>Can digits repeat in a cage?</summary><p>No. A cage never holds the same digit twice, even if it covers two boxes.</p></details><details><summary>Is Killer Sudoku harder than normal Sudoku?</summary><p>It is different. You need the same logic plus sums. Many people find the start harder, because the board is empty.</p></details><details><summary>Do I have to do the math in my head?</summary><p>No. Choose a cell, and the line under the board shows the combinations for its cage.</p></details></div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can digits repeat in a cage?", "acceptedAnswer": {"@type": "Answer", "text": "No. A cage never holds the same digit twice, even if it covers two boxes."}}, {"@type": "Question", "name": "Is Killer Sudoku harder than normal Sudoku?", "acceptedAnswer": {"@type": "Answer", "text": "It is different. You need the same logic plus sums. Many people find the start harder, because the board is empty."}}, {"@type": "Question", "name": "Do I have to do the math in my head?", "acceptedAnswer": {"@type": "Answer", "text": "No. Choose a cell, and the line under the board shows the combinations for its cage."}}]}</script>
+</div>{% include side.html %}</div>

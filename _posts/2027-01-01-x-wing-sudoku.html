@@ -1,0 +1,16 @@
+---
+layout: "post"
+title: "X-Wing and Swordfish in Sudoku"
+short: "X-Wing and Swordfish"
+seo_title: "X-Wing Sudoku Technique, and How It Grows Into a Swordfish"
+description: "Learn to spot an X-Wing in seconds with one simple scan, see a real example, and use the same idea for the Swordfish."
+date: "2027-01-01 15:00:00 +0500"
+image: "/assets/img/guide/x-wing.webp"
+image_alt: "Four raised yellow tiles with the number 4 that form a rectangle on a Sudoku board"
+---
+<p class="lead">An X-Wing looks like magic the first time. In fact it is one short argument about a single digit.</p>
+<h2>The idea</h2><p>Say the digit 3 fits in only two cells of row 2, and in only two cells of row 8. If those cells share the same two columns, they form a rectangle. Row 2 takes one corner, and row 8 must take the opposite one. So both columns get their 3 from these rows, and no other cell in those columns can be 3.</p><figure class="demo"><img src="{{ '/assets/img/guide/x-wing-sudoku.svg' | relative_url }}" alt="X-Wing marked on a real Sudoku board" width="454" height="454" loading="lazy"><figcaption><b>From a real puzzle</b>X-Wing on 3. In row 2 and row 8, every possible 3 lies in column 2 and column 7. Those lines will supply all the 3s there. Remove 3 from r1c2, r3c2 and r7c7.</figcaption></figure>
+<h2>How to find one</h2><ol><li>Choose a digit that is already placed four to six times.</li><li>Go through the rows and note each one with exactly two places left for it.</li><li>Compare the columns. Do two rows match? That is your X-Wing.</li><li>Do the same again, but start with the columns.</li></ol><p>Click the digit in our game and the board highlights all its notes. That makes the rectangle much easier to see.</p>
+<h2>The usual mistake</h2><p>The two starting lines must have only two places for the digit. If a row has a third place, the argument fails. Also check the direction: if you started with rows, you erase in the columns.</p>
+<h2>From X-Wing to Swordfish</h2><p>A Swordfish uses three rows and three columns. In each of the three rows, the digit fits only inside the same three columns. A row doesn't need all three cells. Two are enough.</p><figure class="demo"><img src="{{ '/assets/img/guide/swordfish-sudoku.svg' | relative_url }}" alt="Swordfish marked on a real Sudoku board" width="454" height="454" loading="lazy"><figcaption><b>From a real puzzle</b>Swordfish on 9. In row 2, row 6 and row 9, every possible 9 lies in column 1, column 2 and column 7. Those lines will supply all the 9s there. Remove 9 from r1c1, r3c1, r4c1, r1c7 and r4c7.</figcaption></figure>
+<h2>When to look for it</h2><p>Try it after pairs and triples, and before chains. On this site, X-Wings start at the Hard level, and Swordfish appear from Expert up.</p>

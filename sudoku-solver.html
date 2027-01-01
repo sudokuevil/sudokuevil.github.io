@@ -1,0 +1,23 @@
+---
+permalink: "/sudoku-solver/"
+layout: "default"
+title: "Sudoku Solver"
+seo_title: "Sudoku Solver With Steps: Get the Next Move Explained"
+description: "Type in any Sudoku, even an Evil or 17-clue grid. See the next logical step and the reason for it, or show the full answer."
+game: true
+---
+{% include game.html title="Sudoku Solver" mode="solver" sub="Enter your puzzle and see why each step works." %}
+<div class="wrap cols"><div class="text">
+<p class="lead">This solver does more than fill in the grid. It looks for the easiest next step, tells you its name, and explains it on your board.</p>
+<h2>How to use the solver</h2>
+<ol><li>Click a cell and type its digit. Use the arrow keys to move.</li><li>Press "Next step" to get one move with the reason.</li><li>Press "Show the answer" to fill the whole grid. You also see its level and the hardest step it needs.</li></ol>
+<p>The solver tells you if a puzzle has no answer, or more than one. That usually means that a clue was typed wrong.</p>
+<h2>What the solver looks for</h2>
+<p>It always tries simple steps first, in this order:</p>
+<ol><li>Hidden and naked singles</li><li>Pointing pairs and box-line reduction</li><li>Naked and hidden pairs and triples</li><li>X-Wing, unique rectangle, XY-Wing, Swordfish and XYZ-Wing</li><li>X-Chains and XY-Chains</li><li>Forcing chains and contradiction chains</li></ol>
+<p>The same engine writes the hints in our <a href="{{ '/' | relative_url }}">Evil Sudoku game</a> and grades every board on this site.</p>
+<h2>Learn from your own puzzle</h2>
+<p>Stuck in a book or a newspaper? Type in the clues and the digits you are sure about. Ask for one step, then close the page and go on alone. You will remember that pattern much longer than an answer you copied.</p>
+<h2>Questions about the solver</h2><div class="faq"><details open><summary>Can it solve 17-clue puzzles?</summary><p>Yes. We tested it on all 49,158 known 17-clue puzzles, and it solved every one.</p></details><details><summary>Does it guess?</summary><p>No. Every step is a logical deduction, and you can read the reason.</p></details><details><summary>Can I use it for Killer Sudoku?</summary><p>Not here. This page is for normal 9×9 puzzles. The Killer board has its own hints.</p></details></div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can it solve 17-clue puzzles?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We tested it on all 49,158 known 17-clue puzzles, and it solved every one."}}, {"@type": "Question", "name": "Does it guess?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every step is a logical deduction, and you can read the reason."}}, {"@type": "Question", "name": "Can I use it for Killer Sudoku?", "acceptedAnswer": {"@type": "Answer", "text": "Not here. This page is for normal 9×9 puzzles. The Killer board has its own hints."}}]}</script>
+</div>{% include side.html %}</div>

@@ -1,0 +1,16 @@
+---
+layout: "post"
+title: "XY-Wing Sudoku: Three Cells, One Answer"
+short: "XY-Wing"
+seo_title: "XY-Wing Sudoku Strategy Explained With a Real Board"
+description: "Three cells with two notes each are enough to erase a candidate. See how the pivot and wings work, and where to look for them."
+date: "2027-01-01 14:00:00 +0500"
+image: "/assets/img/guide/xy-wing.webp"
+image_alt: "Three raised tiles with two digits each on a Sudoku board"
+---
+<p class="lead">If you learn only one technique for hard grids, learn this one. It is short, it comes up often, and you need just three cells.</p>
+<h2>What you need</h2><ul><li>A <strong>pivot</strong> with two notes, X and Y.</li><li>One <strong>wing</strong> that the pivot sees, with X and Z.</li><li>Another wing that the pivot sees, with Y and Z.</li></ul><p>Two cells "see" each other if they share a row, a column or a box. The two wings usually don't see each other.</p>
+<h2>Why it works</h2><p>The pivot has only two options. If it is X, the first wing can't be X, so it is Z. If it is Y, the second wing is Z. Either way, one wing is Z. Any cell that sees both wings can't be Z.</p><figure class="demo"><img src="{{ '/assets/img/guide/xy-wing-sudoku.svg' | relative_url }}" alt="XY-Wing marked on a real Sudoku board" width="454" height="454" loading="lazy"><figcaption><b>From a real puzzle</b>The pivot r4c8 is 3 or 7. If it is 3, then r4c3 is 1. If it is 7, then r5c9 is 1. One of the two wings is always 1. Remove 1 from r5c1, r5c2 and r5c3.</figcaption></figure>
+<h2>How to find one</h2><ol><li>Ignore every cell that doesn't have exactly two notes.</li><li>Choose one of the cells that are left as the pivot.</li><li>Look for two cells it sees that each share one digit with it.</li><li>Check that the wings also share a digit with each other. That digit is Z.</li></ol>
+<h2>The usual mistake</h2><p>People erase Z from cells that see only one wing. The cell must see both. If no cell sees both wings, the pattern is real but it doesn't help you.</p>
+<h2>What comes next</h2><p>Add more cells to the middle and you get an XY-Chain. Each cell still has two notes, and each one forces the next.</p><figure class="demo"><img src="{{ '/assets/img/guide/xy-chain-sudoku.svg' | relative_url }}" alt="XY-Chain marked on a real Sudoku board" width="454" height="454" loading="lazy"><figcaption><b>XY-Chain</b>Walk through the two-candidate cells r2c2, r4c2, r8c2, r9c3. If r2c2 is not 7, each cell forces the next one and r9c3 becomes 7. So one end is always 7. Remove 7 from r7c2 and r9c2.</figcaption></figure>

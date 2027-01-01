@@ -1,0 +1,8 @@
+---
+layout: "default"
+title: "Sudoku Guides"
+seo_title: "Sudoku Guides: Techniques for Hard and Evil Puzzles"
+description: "Short guides with real boards: X-Wing, XY-Wing, unique rectangles, forcing chains, pencil marks and what the level names mean."
+---
+<div class="head"><div class="wrap"><h1>Sudoku guides</h1><p>Short lessons on the techniques that hard grids ask for. Every example comes from a real puzzle.</p></div></div>
+<div class="wrap" style="padding-block:1.6rem 3.5rem"><ul class="reads">{% for p in site.posts %}<li><img src="{{ p.image | replace: '.webp', '-s.webp' | relative_url }}" alt="" width="600" height="315"{% if forloop.index > 3 %} loading="lazy"{% endif %}><a href="{{ p.url | relative_url }}">{{ p.title }}</a><p>{{ p.description }}</p></li>{% endfor %}</ul></div>

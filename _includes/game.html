@@ -1,0 +1,33 @@
+{%- assign m = include.mode | default: 'classic' -%}
+<section class="play mode-{{ m }}" id="play" data-mode="{{ m }}" data-level="{{ include.level | default: 5 }}" aria-label="{{ include.title }}">
+  <div class="p-head">
+    <h1>{{ include.title }}</h1>
+    {% if m == 'solver' %}<p>{{ include.sub }}</p>{% elsif m == 'daily' %}<p id="dayName">{{ include.sub }}</p>{% else %}
+    <div class="levels" role="group" aria-label="Difficulty">
+      {% if m == 'killer' %}<button type="button" data-lv="1">Easy</button><button type="button" data-lv="2">Hard</button><button type="button" data-lv="3">Evil</button>
+      {% else %}<button type="button" data-lv="1">Easy</button><button type="button" data-lv="2">Medium</button><button type="button" data-lv="3">Hard</button><button type="button" data-lv="4">Expert</button><button type="button" data-lv="5">Evil</button><button type="button" data-lv="6">Extreme</button><button type="button" data-lv="7">17 Clue</button>{% endif %}
+    </div>{% endif %}
+  </div>
+  <div class="p-grid">
+    <div class="p-board">
+      <div class="board" id="board" role="group" aria-label="Sudoku board">{% for r in (1..9) %}{% for c in (1..9) %}<button type="button" tabindex="-1" aria-label="Row {{ r }}, column {{ c }}"></button>{% endfor %}{% endfor %}</div>
+      <div class="veil" id="veil" hidden></div>
+    </div>
+    <div class="p-side" id="side">
+      {% if m != 'solver' %}<div class="stats"><div><span>Mistakes</span><strong id="sMis">0</strong></div><div><span>Hints</span><strong id="sHint">0</strong></div><div class="t"><span>Time</span><strong id="sTime">0:00</strong></div><button type="button" id="bPause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button></div>{% endif %}
+      <div class="tools">
+        <button type="button" id="bUndo"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h9a5 5 0 0 1 0 10H8M5 9l4-4M5 9l4 4"/></svg></i>Undo</button>
+        <button type="button" id="bErase"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19 4.500 14.500a1.500 1.500 0 0 1 0-2L12 5l7 7-7 7zM8.500 8.500l7 7M9 19h11"/></svg></i>Erase</button>
+        {% if m != 'solver' %}<button type="button" id="bNotes" aria-pressed="false"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 1-4L16 5l3 3L9 18zM14 7l3 3"/></svg><b>Off</b></i>Notes</button>{% endif %}
+        <button type="button" id="bHint"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17h6M10 20h4M9 17c0-2-3-3.500-3-7a6 6 0 0 1 12 0c0 3.500-3 5-3 7"/></svg></i>{% if m == 'solver' %}Next step{% else %}Hint{% endif %}</button>
+      </div>
+      <div class="pad" id="pad">{% for d in (1..9) %}<button type="button" data-d="{{ d }}" aria-label="{{ d }}">{{ d }}<small></small></button>{% endfor %}</div>
+      {% if m == 'solver' %}<button type="button" class="go" id="bSolve">Show the answer</button>{% elsif m == 'daily' %}<button type="button" class="go" id="bToday">Play today's puzzle</button>{% else %}<button type="button" class="go" id="bNew">New puzzle</button>{% endif %}
+      <div class="tip" id="tip" role="status" hidden></div>
+    </div>
+    <aside class="p-more" id="more">{% if m == 'daily' %}<div class="cal" id="cal"></div>{% elsif m == 'solver' %}<div class="rec"><h2>Try an example</h2><button type="button" data-ex="5">An Evil grid</button><button type="button" data-ex="6">An Extreme grid</button><button type="button" data-ex="7">A 17-clue grid</button><button type="button" id="bClear">Empty the board</button></div>{% else %}<div class="rec" id="rec"></div><a class="today" href="{{ '/daily-evil-sudoku/' | relative_url }}"><span id="tdName">Today</span><strong>Daily Evil Sudoku</strong>Everyone gets the same grid</a>{% endif %}</aside>
+  </div>
+  <div class="p-foot"><p id="line">{% if m == 'solver' %}Type the clues from your puzzle, then ask for the next step.{% endif %}</p><div>{% if m != 'solver' and m != 'daily' %}<button type="button" id="bPick">Choose a number</button>{% endif %}{% if m != 'solver' %}<button type="button" id="bFill">Fill all notes</button><button type="button" id="bReset">Restart</button><button type="button" id="bSet">Settings</button>{% endif %}<button type="button" id="bPrint">Print</button></div></div>
+  <dialog id="dlg" aria-labelledby="dlgT"></dialog>
+  <noscript><p class="nojs">Please turn on JavaScript to play.</p></noscript>
+</section>
